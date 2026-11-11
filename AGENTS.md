@@ -36,7 +36,7 @@ make check     # lint + tests — run before every push (CI runs the same + a mi
    - All DB access goes through `app.db.session_for_org(org_id)`.
    - The org context is transaction-local, so use one transaction per session, and open a new session after a commit.
    - The app must connect as a **non-superuser** role. Superusers bypass RLS.
-   - Derive `org_id` server-side (e.g. from the WhatsApp business number → `organizations`), never from message content.
+   - Derive `org_id` server-side from the sender's phone → `users.organization_id` (one shared bot number serves all tenants), never from message content.
 4. **SQL is parameterized only** (`text()` + bind params). Never f-string SQL. LLM output never becomes SQL text: it fills `QueryPlan.sql_filter_params`, which maps onto fixed parameter slots.
 5. **LLM calls go through `litellm` only,** with structured output validated against the Pydantic models in `app/schemas/`. Don't add provider SDKs.
 6. **Secrets come only from `app.config.settings` / `.env`.** Never hardcode keys; never commit `.env`.
