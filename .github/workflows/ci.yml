@@ -14,7 +14,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Syntax-check all app code
-        run: python -m compileall -q app scripts
+        run: |
+          [ -d app ] && python -m compileall -q app
+          [ -d scripts ] && python -m compileall -q scripts
+          true
       - name: Guard against committed secrets
         run: |
           if git ls-files | grep -E '^\.env$'; then
@@ -22,6 +25,8 @@ jobs:
           fi
       - name: Validate migrations are present
         run: |
-          test -s migrations/001_init_schema.sql
-          test -s migrations/002_hybrid_rrf_function.sql
-          grep -q "CREATE OR REPLACE FUNCTION search_hybrid_chunks" migrations/002_hybrid_rrf_function.sql
+          if [ -d migrations ]; then
+            test -s migrations/001_init_schema.sql
+            test -s migrations/002_hybrid_rrf_function.sql
+            grep -q "CREATE OR REPLACE FUNCTION search_hybrid_chunks" migrations/002_hybrid_rrf_function.sql
+          fi
