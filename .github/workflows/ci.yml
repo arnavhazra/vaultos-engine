@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax-check all app code
+        run: python -m compileall -q app scripts
+      - name: Guard against committed secrets
+        run: |
+          if git ls-files | grep -E '^\.env$'; then
+            echo ".env must never be committed"; exit 1
+          fi
+      - name: Validate migrations are present
+        run: |
+          test -s migrations/001_init_schema.sql
+          test -s migrations/002_hybrid_rrf_function.sql
+          grep -q "CREATE OR REPLACE FUNCTION search_hybrid_chunks" migrations/002_hybrid_rrf_function.sql

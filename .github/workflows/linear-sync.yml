@@ -1,0 +1,66 @@
+name: Linear sync
+
+# Moves Linear issues referenced by the PR (VLT-\d+ in branch name or title)
+# to In Review on open and Done on merge. Requires the repo secret
+# LINEAR_API_KEY (or use Linear's native GitHub integration instead —
+# either one keeps the board in sync; this is the no-OAuth fallback).
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, closed]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync issue states to Linear
+        env:
+          LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          python3 << 'EOF'
+          import json, os, re, urllib.request
+
+          if not os.environ.get("LINEAR_API_KEY"):
+              print("LINEAR_API_KEY secret not set; skipping"); raise SystemExit(0)
+
+          ids = set(re.findall(r"VLT-(\d+)", f"{os.environ['HEAD_REF']} {os.environ['PR_TITLE']}".upper()))
+          if not ids:
+              print("no VLT-* references found"); raise SystemExit(0)
+
+          merged = os.environ["MERGED"] == "true"
+          state_name = "Done" if merged else "In Review"
+
+          def gql(query, variables=None):
+              req = urllib.request.Request(
+                  "https://api.linear.app/graphql",
+                  data=json.dumps({"query": query, "variables": variables or {}}).encode(),
+                  headers={"Content-Type": "application/json",
+                           "Authorization": os.environ["LINEAR_API_KEY"]})
+              with urllib.request.urlopen(req) as r:
+                  return json.loads(r.read())
+
+          states = gql('{ team(id: "49b037bb-35f9-46c8-9cd6-06be57131660") { states { nodes { id name } } } }')
+          state_id = next(s["id"] for s in states["data"]["team"]["states"]["nodes"] if s["name"] == state_name)
+
+          for num in sorted(ids, key=int):
+              issue = gql('{ issues(filter: { number: { eq: %s }, team: { key: { eq: "VLT" } } }) { nodes { id identifier } } }' % num)
+              nodes = issue["data"]["issues"]["nodes"]
+              if not nodes:
+                  continue
+              issue_id = nodes[0]["id"]
+              gql("""mutation($id: String!, $input: IssueUpdateInput!) {
+                issueUpdate(id: $id, input: $input) { success }
+              }""", {"id": issue_id, "input": {"stateId": state_id}})
+              gql("""mutation($issueId: String!, $url: String!) {
+                attachmentLinkGitHubPR(issueId: $issueId, url: $url) { success }
+              }""", {"issueId": issue_id, "url": os.environ["PR_URL"]})
+              print(f"VLT-{num} -> {state_name}")
+          EOF
