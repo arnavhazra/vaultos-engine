@@ -4,6 +4,7 @@ Every request/job must set `app.current_org_id` before touching the DB —
 the RLS policies in migrations/001_init_schema.sql enforce tenant isolation.
 Spec §4 (RLS policies), §8.3. Linear: VLT-28, VLT-40.
 """
+
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 

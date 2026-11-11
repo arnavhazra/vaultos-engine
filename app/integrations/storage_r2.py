@@ -3,7 +3,6 @@
 Stores raw files + 150-DPI WebP page images referenced by
 document_chunks.page_webp_storage_key.
 """
-import aioboto3
 
 from app.config import settings
 

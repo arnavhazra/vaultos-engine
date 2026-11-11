@@ -1,0 +1,19 @@
+services:
+  postgres:
+    command: >
+      postgres
+      -c shared_buffers=512MB
+      -c effective_cache_size=2GB
+      -c maintenance_work_mem=256MB
+      -c work_mem=16MB
+      -c max_connections=50
+
+  api:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
+
+  ingestion_worker:
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 1G

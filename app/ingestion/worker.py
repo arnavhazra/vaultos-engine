@@ -2,7 +2,7 @@
 
 Linear: VLT-11 (worker + DLQ).
 """
-from arq import cron
+
 from arq.connections import RedisSettings
 
 from app.config import settings

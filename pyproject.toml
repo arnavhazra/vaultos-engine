@@ -1,0 +1,26 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.format]
+exclude = [
+    "app/schemas/extraction.py",
+    "app/ingestion/whatsapp_debouncer.py",
+    "app/ingestion/pdf_processor.py",
+    "app/query/sql_analytics_tool.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/schemas/extraction.py" = ["I001", "UP035", "UP045", "E501", "UP006"]
+"app/ingestion/whatsapp_debouncer.py" = ["I001", "E501"]
+"app/ingestion/pdf_processor.py" = ["I001"]
+"app/query/sql_analytics_tool.py" = ["I001", "E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

@@ -3,6 +3,7 @@
 Spec §6. Linear: VLT-15 (dual extraction), VLT-16 (revision superseding),
 VLT-17 (context preamble), VLT-18 (embeddings).
 """
+
 import re
 
 from app.schemas.extraction import UniversalDocumentExtraction, VisualChunkBlock
@@ -17,7 +18,8 @@ def format_chunk_for_embedding(
     """Mandatory context preamble before embedding (spec §6)."""
     header = (
         f"[DOC_TYPE: {doc.doc_subtype} | FILE: {filename} | DATE: {doc.doc_date or 'UNKNOWN'} "
-        f"| COUNTERPARTY: {doc.counterparty_name or 'INTERNAL'} | REF_NO: {doc.primary_reference_number or 'N/A'} "
+        f"| COUNTERPARTY: {doc.counterparty_name or 'INTERNAL'} "
+        f"| REF_NO: {doc.primary_reference_number or 'N/A'} "
         f"| REV: {doc.revision_label or 'LATEST'} | PAGE: {chunk.page_number}]\n"
     )
     if sender_note:

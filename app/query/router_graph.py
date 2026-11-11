@@ -3,6 +3,7 @@
 Flow: Node 1 normalize (Sarvam STT) -> Node 2 QueryPlan ->
 parallel {SQL analytics, hybrid RRF} -> Node 3 visual context -> Node 4 synthesis.
 """
+
 from app.schemas.query import QueryPlan
 
 

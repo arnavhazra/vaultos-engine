@@ -1,4 +1,5 @@
 """FastAPI entry point — webhooks + health. Spec §9.1. Linear: VLT-28, VLT-22."""
+
 from fastapi import FastAPI
 
 from app.config import settings

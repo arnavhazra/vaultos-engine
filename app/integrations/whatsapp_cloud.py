@@ -2,9 +2,6 @@
 
 Linear: VLT-22 (webhook), VLT-25 (outbound sender).
 """
-import httpx
-
-from app.config import settings
 
 GRAPH_API = "https://graph.facebook.com/v21.0"
 

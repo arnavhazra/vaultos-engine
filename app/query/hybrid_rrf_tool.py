@@ -3,6 +3,7 @@
 Calls migrations/002_hybrid_rrf_function.sql's search_hybrid_chunks() and
 attaches top-3 WebP page images to the synthesis prompt. Linear: VLT-19.
 """
+
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 

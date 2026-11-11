@@ -1,0 +1,3 @@
+# V2 only: Docling parser ladder + CAD rendering. Not installed in MVP.
+docling>=2.60
+ezdxf>=1.3

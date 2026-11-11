@@ -7,9 +7,8 @@ Auto-WhatsApp to each promoter's number:
 
 Linear: VLT-38.
 """
-import asyncio
 
-from arq import cron
+import asyncio
 
 
 async def run_audit() -> None:
