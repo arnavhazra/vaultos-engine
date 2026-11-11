@@ -16,7 +16,7 @@ VaultOS / KarkhanaBrain — universal enterprise document intelligence engine fo
 ## Layout
 
 ```
-migrations/        001_init_schema.sql + 002_hybrid_rrf_function.sql (spec §4, verbatim)
+migrations/        001_init_schema.sql + 002_hybrid_rrf_function.sql + 003_force_rls.sql + 004_app_role.sql (spec §4, verbatim)
 app/
   main.py          FastAPI entry + webhooks
   config.py        Pydantic Settings + LiteLLM ladder
@@ -31,10 +31,17 @@ docker-compose.yml pgvector:pg16 + redis:7.4 + uvicorn x4 + arq x2 (spec §9.2, 
 
 ## Quickstart
 
+Install [`uv`](https://docs.astral.sh/uv/) first, then copy the environment template and start the app:
 ```bash
-cp .env.example .env        # fill keys (VLT-30/47/48)
-docker compose up -d postgres redis
-docker compose up           # api + workers
+cp .env.example .env
+make setup && make db && make dev
 ```
+
+In a second terminal, run `make check`. Use `make up` to start the full stack.
+Production and development both use the 4 GB MVP compose override until we outgrow a 4 GB box.
+
+## Working with AI tools
+
+Read [AGENTS.md](AGENTS.md) before making changes. Use the `vlt-NN` branch convention: `<name>/vlt-NN-short-slug`.
 
 Files marked `TODO(VLT-n)` map to Linear issues. Full spec lives as Documents inside each VaultOS Linear project.
