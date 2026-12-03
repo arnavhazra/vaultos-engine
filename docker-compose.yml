@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: vaultos_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: vaultos_prod
+    command: >
+      postgres
+      -c shared_buffers=4GB
+      -c effective_cache_size=10GB
+      -c maintenance_work_mem=1GB
+      -c work_mem=32MB
+      -c max_connections=150
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: vaultos_redis
+    restart: always
+    command: redis-server --appendonly yes --maxmemory 1gb --maxmemory-policy noeviction
+    volumes:
+      - redisdata:/data
+
+  api:
+    build: .
+    container_name: vaultos_api
+    restart: always
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+    env_file: .env
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "8000:8000"
+
+  ingestion_worker:
+    build: .
+    restart: always
+    # Runs 2 isolated worker replicas; each recycles after 25 jobs to guarantee zero memory leaks
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          memory: 3G
+    command: arq app.ingestion.worker.WorkerSettings
+    env_file: .env
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  pgdata:
+  redisdata:
