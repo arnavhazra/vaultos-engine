@@ -14,7 +14,7 @@ BOX_COLOR = (220, 38, 38)
 
 def crop_citation(page_webp: bytes, bbox: list[int], draw_box: bool = True) -> bytes:
     """bbox is normalized [ymin, xmin, ymax, xmax] on a 0-1000 scale."""
-    img = Image.open(BytesIO(page_webp))
+    img = Image.open(BytesIO(page_webp)).convert("RGB")
     w, h = img.size
     ymin, xmin, ymax, xmax = [v / 1000.0 for v in bbox]
     px_box = (xmin * w, ymin * h, xmax * w, ymax * h)
