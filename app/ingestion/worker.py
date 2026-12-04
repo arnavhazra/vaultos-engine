@@ -1,4 +1,5 @@
 from typing import ClassVar
+
 """ARQ ingestion worker. Spec §8.1 — max_jobs=25 recycling kills C-extension leaks.
 """
 from arq.connections import RedisSettings
