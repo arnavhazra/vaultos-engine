@@ -1,9 +1,10 @@
 # app/ingestion/pdf_processor.py
 import fitz  # PyMuPDF
-from docling.document_converter import DocumentConverter, PdfFormatOption
+from docling.backend.pypdfium2_backend import PyPdfiumDocumentBackend
 from docling.datamodel.base_models import InputFormat
 from docling.datamodel.pipeline_options import PdfPipelineOptions
-from docling.backend.pypdfium2_backend import PyPdfiumDocumentBackend
+from docling.document_converter import DocumentConverter, PdfFormatOption
+
 
 def create_memory_safe_docling_converter() -> DocumentConverter:
     """

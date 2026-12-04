@@ -7,8 +7,6 @@ Auto-WhatsApp to each promoter's number:
 """
 import asyncio
 
-from arq import cron
-
 
 async def run_audit() -> None:
     raise NotImplementedError

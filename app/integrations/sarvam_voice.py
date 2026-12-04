@@ -2,9 +2,7 @@
 
 Spec §7.1 Node 1. Target <400ms per voice note.
 """
-import httpx
 
-from app.config import settings
 
 SARVAM_STT_URL = "https://api.sarvam.ai/speech-to-text"
 MODEL = "saaras:v3"

@@ -1,6 +1,10 @@
 import pytest
 
-from app.query.router_graph import build_query_plan, choose_execution_mode, extract_identifier_tokens
+from app.query.router_graph import (
+    build_query_plan,
+    choose_execution_mode,
+    extract_identifier_tokens,
+)
 
 
 @pytest.mark.asyncio

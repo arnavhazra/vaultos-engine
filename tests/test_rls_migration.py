@@ -1,5 +1,5 @@
-from pathlib import Path
 import re
+from pathlib import Path
 
 SQL = (Path(__file__).parents[1] / "migrations" / "001_init_schema.sql").read_text()
 
