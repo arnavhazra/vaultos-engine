@@ -1,8 +1,6 @@
 """Meta WhatsApp Cloud API client: sender + media downloader. Spec §9.1.
 """
-import httpx
 
-from app.config import settings
 
 GRAPH_API = "https://graph.facebook.com/v21.0"
 

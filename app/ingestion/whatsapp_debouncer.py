@@ -1,5 +1,6 @@
 # app/ingestion/whatsapp_debouncer.py
 import json
+
 import redis.asyncio as redis
 from arq import create_pool
 

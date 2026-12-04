@@ -2,6 +2,7 @@
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+
 async def run_structured_ledger_query(
     session: AsyncSession,
     org_id: str,

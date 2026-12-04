@@ -13,9 +13,9 @@ docker compose up -d postgres redis
 uvicorn app.main:app --reload
 ```
 
-Open `http://127.0.0.1:8000/verification-demo` for the local verification surface. It computes the checked-in legibility-fixture results, shows a live query-routing plan, and generates the invoice citation crop with `app/query/citation_cropper.py`.
+Open `http://127.0.0.1:8000/verification-demo` for the local verification surface. It computes the checked-in legibility verification results, shows a live query-routing plan, and generates the invoice citation crop with `app/query/citation_cropper.py`.
 
-External provider keys are required for WhatsApp, OCR, embeddings, storage, and voice transcription. The unit tests below use local fixtures and do not need those keys.
+External provider keys are required for WhatsApp, OCR, embeddings, storage, and voice transcription. The unit tests below use checked-in verification inputs and do not need those keys.
 
 ## Test
 
@@ -27,7 +27,7 @@ python3 scripts/measure_legibility_fixtures.py
 ## Reproducible numbers
 
 - `25` passing pytest cases: `python3 -m pytest -q`
-- `50%` legibility-gate rejection rate (`6/12` fixtures): `python3 scripts/measure_legibility_fixtures.py`
+- `50%` legibility-gate rejection rate (`6/12` verification inputs): `python3 scripts/measure_legibility_fixtures.py`
 - `25` jobs per worker recycle: hard worker setting in `app/ingestion/worker.py`; inspect with `grep -n "max_jobs" app/ingestion/worker.py`
 
 The local p50 document-query latency is not published because the retrieval path requires PostgreSQL, pgvector, seeded tenant data, and embedding credentials. The worker-recycle value is the hard runtime spec used instead.
