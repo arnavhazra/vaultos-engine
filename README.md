@@ -13,7 +13,7 @@ docker compose up -d postgres redis
 uvicorn app.main:app --reload
 ```
 
-Open `http://127.0.0.1:8000/verification-demo` for the local verification surface. It computes the checked-in legibility verification results, shows a live query-routing plan, and generates the invoice citation crop with `app/query/citation_cropper.py`.
+Open `http://127.0.0.1:8000/verification-demo` for the local verification view. It computes the checked-in legibility verification results, shows a live query-routing plan, and generates the invoice citation crop with `app/query/citation_cropper.py`.
 
 External provider keys are required for WhatsApp, OCR, embeddings, storage, and voice transcription. The unit tests below use checked-in verification inputs and do not need those keys.
 
